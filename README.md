@@ -1,45 +1,35 @@
-# Negocios VI — Dotoriano Edition (0.1.0-beta)
+# Negocios VI 0.1.2 beta – edición teléfono
 
-Una ampliación **no oficial** de [Vice Life 0.5.0](https://github.com/lolelgta/vice-life) para GTA VI, exclusivamente para el modo historia sin conexión. No incluye el juego, runners, claves, partidas, cachés ni otros mods.
+Ampliación de Vice Life 0.5.0 para el modo historia sin conexión de GTA VI. App de negocios en el propio teléfono; caja, catálogo, equipo, almacén, gerencia e historial.
 
-![Vista de demostración del panel Sunset](preview.png)
+[Descargar Negocios VI 0.1.2 beta](https://raw.githubusercontent.com/dotoriano/negocios-vi/main/Negocios-VI-0.1.2-beta-publico.zip) · [Pruebas](QA-0.1.2.md) · [Versión anterior](Negocios-VI-0.1.0-beta-publico.zip)
 
-> La imagen es una vista previa del panel con datos de demostración, no una captura de gameplay.
+![Vista previa con datos ficticios](preview-mobile.png)
 
-## Qué añade
-- Menú Negocios en español: finanzas, empleados, almacén, gerencia y mercado.
-- 35 negocios disponibles entre los originales y nuevas ubicaciones; 38 propiedades habilitadas. La gestión avanzada se ofrece únicamente en **Alpha Convenience Store (Port Gellhorn, $85.000)** en esta beta.
-- En Alpha: cajero, reponedor, gerente y vigilante; habilidades y salarios; contratación/despido; pedidos automáticos del gerente, existencias por producto, reposición desde almacén, ventas, pérdidas y márgenes; reserva para gastos y caja fuerte con recaudación presencial; informes y avisos. Vigilante visible, patrulla experimental.
-- Sin marcadores automáticos de propiedades; GPS bajo demanda. Acceso de personal para propietario en locales ampliados experimental.
-- No se modifica la partida durante la instalación. El estado propio del mod se almacena en los datos de Vice Life durante el juego.
+**35 negocios, 38 propiedades habilitadas.** Gestión avanzada en Alpha Convenience Store (Port Gellhorn, $85.000); los demás negocios tienen gestión básica. No contiene el catálogo privado sin licencia de redistribución, ni partidas, datos personales o archivos del juego.
+
+## Cambios
+- App nativa con Phone-kit: consulta de cartera y detalle, navegación con mando, validación de respuestas y recuperación de desconexiones.
+- Pagos pendientes identificados y protección persistente frente a cobros duplicados tras un fallo de guardado.
+- Empleados, habilidades, pedidos automáticos, stock de productos, ventas, gastos, márgenes y recaudación presencial en Alpha.
+- Auditoría aislada de 3.000 escenarios, pruebas de almacenamiento de 20 días y comprobaciones del SDK. Esta beta todavía requiere una prueba completa en juego.
 
 ## Requisitos
-- GTA VI (modo historia solamente) build 1.0.2.1, instalación propia legítima.
-- [VISE 1.2.0](https://github.com/letilav0/VISE/releases/tag/v1.2.0).
-- [Vice Life 0.5.0](https://github.com/lolelgta/vice-life/releases/tag/v0.5.0) instalado primero, sin otras modificaciones a sus módulos.
-- Probado parcialmente en Suspect Classic 3.0.0. Otros runners (incluido Native) no están verificados. No se distribuye ningún runner.
-- No combinar con Rent Mod ni otros mods de compra de propiedades que puedan duplicar interacciones. Haz una copia de partidas antes de instalar.
-
-## Descarga
-
-**[Descargar Negocios VI 0.1.0-beta](Negocios-VI-0.1.0-beta-publico.zip)**. El ZIP incluye el parche, código fuente Luau y C++, licencias, instalador y pruebas. Descomprime primero el paquete.
+- Instalación legítima propia del juego, build 1.0.2.1, modo historia.
+- [VISE 1.2.1](https://github.com/letilav0/VISE) y [Phone-kit 0.3.0](https://github.com/dazacode/phone-kit), instalados y activos.
+- [Vice Life 0.5.0](https://github.com/lolelgta/vice-life) como base. Probado aisladamente con Suspect Classic 3.1.0; Native y otros motores no verificados.
 
 ## Instalación segura (Windows)
-1. Cierra completamente el juego y el launcher.
-2. Descarga y configura las dependencias desde sus autores.
-3. En PowerShell, desde la raíz de este paquete, ejecuta ` .\Install.ps1 -RunnerRoot "RUTA_A_TU_RUNNER" -WhatIf ` para revisar los archivos.
-4. Si el diagnóstico es correcto, repite sin `-WhatIf`. El instalador comprueba hashes de los ficheros, no sobrescribe una versión diferente y crea copia de los originales. No modifica `scripts/.data` ni partidas.
-5. Arranca el juego. Pulsa **N** o mantén **R3 + cuadrado** unos 0,6 s; cruceta para navegar, X para confirmar y círculo para volver. El atajo está desactivado mientras se mantienen L1/R1.
+1. Cierra completamente el juego y launcher. Haz copia de tus partidas y datos del mod.
+2. Instala las dependencias desde sus autores.
+3. Esta versión usa el efectivo nativo de VISE. Guarda fuera de plugins una copia de vicelife_wallet.asi si el paquete original de Vice Life lo instaló. Si actualizas desde Negocios VI 0.1.0, archiva también plugins/negocios_panel.asi (antiguo overlay) fuera de la carpeta de plugins. No elimines las partidas ni scripts/.data.
+4. Descomprime el ZIP. Ejecuta Install.ps1 -RunnerRoot "RUTA_A_TU_RUNNER" -WhatIf. Revisa las rutas; después ejecuta sin -WhatIf. El instalador comprueba hashes, conserva una copia de los ficheros y rechaza versiones no reconocidas.
+5. Carga tu partida, abre el teléfono y selecciona Negocios. Para comprar Alpha visita el local; la app no compra remotamente. Prueba las opciones con tu propio efectivo del juego.
 
-Para retirar el parche, cierra el juego, restaura los archivos listados en el respaldo y retira solamente los archivos nuevos anotados en el manifiesto del respaldo. Conserva tus datos y partidas. No borres la carpeta scripts.
-
-## Código y pruebas
-El overlay en `patch/` contiene módulos Luau modificados/nuevos. El renderer C++ y sus cabeceras públicas están en `src/`. Para recompilar en Windows, ejecuta `Build.ps1` desde Developer PowerShell de Visual Studio 2022 (MSVC x64; Windows SDK). Los scripts de pruebas Luau se ejecutan sin el juego mediante `Test.ps1 -LuauExe ruta\luau.exe`. No ejecutan compras reales.
-
-**Estado:** beta de desarrollo. Parte del sistema de Alpha y la aparición del vigilante se comprobaron en una partida real de Classic. El diseño Sunset 1.4 y esta edición reducida del catálogo necesitan prueba visual en juego. Las pruebas sin juego no demuestran compatibilidad universal. La gestión de los demás negocios es básica. No hay negocio de drogas ni otros mods experimentales incluidos.
+Para retirar el parche, con el juego cerrado restaura solamente los archivos del respaldo de instalación. No borres scripts/.data ni partidas. Mantén separados Rent Mod y otros sistemas de propiedades que se solapen.
 
 ## Licencia y créditos
-Negocios VI es una modificación de Vice Life, de lolelgta, distribuida bajo GPL-3.0-or-later (ver LICENSE). Mantiene sus avisos y THIRD-PARTY.md. Código adicional identificado en el manifiesto y en los cambios de Dotoriano (2026-12-28/29). El runtime VISE y la cabecera de nlohmann/json conservan sus licencias MIT en licenses/. Catalogación: 17 ubicaciones de tiendas del módulo original de Vice Life y un local de prueba inspeccionado en el juego. No contiene el catálogo de Rent Mod sin licencia de redistribución, ni su código. No afiliado a Rockstar Games ni Take-Two.
+GPL-3.0-or-later, derivado de Vice Life. Consulte LICENSE, NOTICE.md y THIRD-PARTY.md. Se entrega todo el código modificado; no se suministra el juego, runners ni plugins de terceros. No afiliado a Rockstar Games ni Take-Two.
 
 ## English summary
-This is an unofficial Spanish-language expansion for Vice Life 0.5.0 (GPL-3.0-or-later) for offline story mode. Features: management dashboard, simulated stock, employee roles and skills, manager policies, sales, costs, safe collection and tracked security guard. Advanced management is currently limited to the Alpha convenience store pilot. 35 businesses, 38 enabled properties. Requires VISE 1.2.0 and Vice Life 0.5.0. See the status caveats above; no game files are distributed.
+Public phone-app beta for Vice Life, with 35 businesses and advanced management at Alpha only. Requires VISE 1.2.1, Phone-kit 0.3.0 and Vice Life 0.5.0. Back up saves, close game, disable the legacy wallet/panel plugins, dry-run installer, and install only on a compatible clean runner or the previous public beta. No private catalog, personal data or game files included. Full gameplay verification pending.

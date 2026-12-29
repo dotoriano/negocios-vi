@@ -1,5 +1,2 @@
-# Dotoriano modifications — 2026-12-28/29
-The overlay modifies Vice Life 0.5.0 by lolelgta. It preserves the upstream license and third-party notices. The manifest identifies changed and added files by path and hash.
-New code: Alpha management, four staff roles and skills, inventory, manager alerts, tracked security NPC, owner-access pilot, independent dashboard and its renderer, expansion glue. The public catalog contains 17 anchors derived from Vice Life's own GPL-licensed shop dataset and a single Alpha location validated in-game. Unlicensed third-party catalogs are excluded.
-The renderer uses VISE's public MIT ABI header (letilav0) and nlohmann/json 3.11.3 (MIT, Niels Lohmann and contributors), with their notices in licenses/.
-This is an unofficial story-mode add-on, not an official Rockstar product.
+# Dotoriano modifications (29 December 2026)
+Negocios VI is a GPL-3.0-or-later modification of Vice Life 0.5.0 (lolelgta). The public edition includes 35 businesses, 38 enabled properties. Only upstream GPL anchors and the independently inspected Alpha pilot location are included; the private third-party catalog is excluded. Phone app, native cash adapter, management, storage, pending-payment safeguards, and gamepad interaction are Dotoriano modifications. Phone-kit 0.3.0 (dazacode, MIT or Apache-2.0) and VISE 1.2.1 (letilav0, MIT) are separate dependencies, not distributed in this archive. No compiled code or game resources included.
